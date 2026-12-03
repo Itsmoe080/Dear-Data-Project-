@@ -4,6 +4,12 @@ float courtW = 800;
 float courtH = 700;
 float centreX;         // middle of the court, left to right
 
+int keyX = 340;    // left side of the key
+int keyY = 75;     // top of the key 
+int keyW = 200;    // key width
+int keyH = 250;    // key height
+
+
 void setup() {
   size(900, 900);
   centreX = courtX + courtW/2;   
@@ -18,16 +24,23 @@ void draw() {
   fill(205, 145, 85);             // wood colour
   rect(courtX, courtY, courtW, courtH);           // court floor
 
-  rect(centreX - 100, courtY, 200, 250);          // key, centred
 
   noFill();                                       // arcs as lines only
   arc(centreX, courtY, 760, 760, 0, PI);          // three point line
 
-   noFill();                                       
-  arc(centreX, courtY, centreX , 260, 0, PI); 
+  
      
   
+  
+  // the key
+rect(keyX, keyY, keyW, keyH);
 
+// free-throw arc: starts at the left side of the key, ends at the right side
+noFill();
+arc(keyX + keyW/2, keyY + keyH, keyW, keyW, 0, PI);
+  
+  
+ 
   line(courtX, courtY + courtH, 
        courtX + courtW, courtY + courtH);         // halfway line
 
